@@ -7,7 +7,10 @@ in for GitHub, so Renovate opens real PRs without touching your real repos.
 
 **Time:** about 20 minutes. **You need:** Docker. The scripts pull two upstream images:
 `ghcr.io/renovatebot/renovate` (`latest` is ~1.8 GB, `full` is ~10 GB) and
-`codeberg.org/forgejo/forgejo:11`. Pull them before a live session.
+`codeberg.org/forgejo/forgejo:11`. Pull them before a live session. Both run without
+a login, so anyone can follow along. If your organization has Chainguard's Renovate
+image, use it instead: `RENOVATE_IMAGE=cgr.dev/<your-org>/renovate:latest ./scripts/run-renovate.sh`
+(log in to `cgr.dev` first; the `uv.lock` PR also needs `uv` in the image).
 
 ```
 app/                   the sample repo: Dockerfile, pyproject.toml, uv.lock, renovate.json

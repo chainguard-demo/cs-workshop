@@ -10,7 +10,9 @@ in for GitHub, so Renovate opens real PRs without touching your real repos.
 `codeberg.org/forgejo/forgejo:11`. Pull them before a live session. Both run without
 a login, so anyone can follow along. If your organization has Chainguard's Renovate
 image, use it instead: `RENOVATE_IMAGE=cgr.dev/<your-org>/renovate:latest ./scripts/run-renovate.sh`
-(log in to `cgr.dev` first; the `uv.lock` PR also needs `uv` in the image).
+(log in to `cgr.dev` first). That image handles the digest PR. It doesn't include `uv`,
+so for the `uv.lock` PR, add the `uv` and `python-3.11` packages to it with
+[Custom Assembly](https://www.chainguard.dev/docs/chainguard/containers/custom-assembly/custom-assembly-console).
 
 ```
 app/                   the sample repo: Dockerfile, pyproject.toml, uv.lock, renovate.json

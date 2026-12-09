@@ -4,24 +4,22 @@ FROM ${IMAGE_REGISTRY}/python:latest-dev AS builder
 ENV LANG=C.UTF-8
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-ENV PATH="/linky/venv/bin:$PATH"
+ENV PATH="/app/venv/bin:$PATH"
 
-WORKDIR /linky
+WORKDIR /app
 
-RUN python -m venv /linky/venv
+RUN python -m venv /app/venv
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
 FROM ${IMAGE_REGISTRY}/python:latest
-
-WORKDIR /linky
+WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1
-ENV PATH="/venv/bin:$PATH"
+ENV PATH="/app/venv/bin:$PATH"
 
-COPY linky.py linky.png ./
-COPY --from=builder /linky/venv /venv
+COPY png2ansi.py linky.png ./
+COPY --from=builder /app/venv /app/venv
 
-ENTRYPOINT [ "python", "/linky/linky.py" ]
-
+ENTRYPOINT [ "python", "/app/png2ansi.py", "/app/linky.png" ]

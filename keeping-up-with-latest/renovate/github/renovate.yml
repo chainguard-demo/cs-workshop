@@ -1,0 +1,27 @@
+# .github/workflows/renovate.yml: self-hosted Renovate on GitHub Actions.
+# A starting point, not tested in GitHub. On github.com (including GitHub Enterprise
+# Cloud) the hosted Renovate GitHub App is the simpler option; use this workflow when
+# you want Renovate to run on your own runners.
+name: Renovate
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+  workflow_dispatch: {}
+jobs:
+  renovate:
+    runs-on: ubuntu-latest   # or your self-hosted runner label
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: renovatebot/github-action@v48.0.2
+        with:
+          configurationFile: github/renovate-config.js
+          token: ${{ secrets.RENOVATE_TOKEN }}   # a GitHub App token or fine-grained PAT
+          renovate-version: full                 # uv and Python preinstalled, for uv.lock refreshes
+          additional-env-list: |
+            CGR_USERNAME
+            CGR_PASSWORD
+        env:
+          # GitHub Enterprise Server only; leave out on github.com / GHEC.
+          # RENOVATE_ENDPOINT: https://git.example.com/api/v3
+          CGR_USERNAME: ${{ secrets.CGR_USERNAME }}   # Chainguard pull token identity
+          CGR_PASSWORD: ${{ secrets.CGR_PASSWORD }}   # Chainguard pull token

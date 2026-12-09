@@ -1,0 +1,21 @@
+# Runs Renovate from GitLab CI, using the renovate-runner template.
+# Put this (and config.js) in a small project of its own, e.g. <group>/renovate-runner.
+# Untested: a starting point, not a verified pipeline.
+#
+# CI/CD variables to set on the project (Settings > CI/CD > Variables, masked):
+#   RENOVATE_TOKEN             project or group access token: api, write_repository
+#   CGR_USERNAME, CGR_PASSWORD Chainguard pull token for cgr.dev
+#   RENOVATE_GITHUB_COM_TOKEN  optional: avoids GitHub rate limits on changelog lookups
+#
+# Then add a schedule (Build > Pipeline schedules). The job only runs on schedules.
+include:
+  - project: 'renovate-bot/renovate-runner'
+    file: '/templates/renovate.gitlab-ci.yml'
+    ref: v27.0.0
+  # Self-managed GitLab can't include from gitlab.com by project; use instead:
+  # - remote: https://gitlab.com/renovate-bot/renovate-runner/-/raw/v27.0.0/templates/renovate.gitlab-ci.yml
+
+variables:
+  # The full image has uv and Python, which the uv.lock maintenance PR needs.
+  CI_RENOVATE_IMAGE: ghcr.io/renovatebot/renovate:full
+  RENOVATE_BINARY_SOURCE: global

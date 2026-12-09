@@ -1,18 +1,16 @@
-
 ARG IMAGE_REGISTRY="cgr.dev/chainguard"
 FROM ${IMAGE_REGISTRY}/python:latest
 
 ENV LANG=C.UTF-8
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-ENV PATH="/linky/venv/bin:$PATH"
 
-WORKDIR /linky
+WORKDIR /app
 
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY linky.py linky.png ./
+COPY png2ansi.py linky.png ./
 
-ENTRYPOINT [ "python", "/linky/linky.py" ]
+ENTRYPOINT [ "python", "/app/png2ansi.py", "/app/linky.png" ]

@@ -3,7 +3,14 @@ SCRIPT_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 export DOCKER_CLI_HINTS=false
 export BATCAT="cat"
 if [ -x "$(command -v bat)" ]; then
-  export BATCAT="bat --map-syntax Dockerfile.*:Dockerfile"
+  export BATOPTS="--map-syntax='Dockerfile.*:Dockerfile'"
+  export BATCAT="bat"
+fi
+
+export DIFFTOOL="diff --side-by-side --suppress-common-lines --color=always --width=80"
+if [ -x "$(command -v delta)" ]; then
+  export DELTA_FEATURES="side-by-side line-numbers diff-so-fancy"
+  export DIFFTOOL="delta"
 fi
 
 function banner() {
